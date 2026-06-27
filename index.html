@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>オーラス条件チェッカー</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- ヘッダー -->
+    <div class="header">
+      <h1>オーラス条件チェッカー</h1>
+      <p>雀魂ルール</p>
+    </div>
+
+    <!-- 入力エリア -->
+    <div class="input-card">
+
+      <!-- 本場・供託 -->
+      <p class="section-title">本場・供託</p>
+      <div class="bonus-row">
+        <div class="bonus-item">
+          <label for="honba">本場数</label>
+          <input type="number" id="honba" value="0" min="0" max="20">
+        </div>
+        <div class="bonus-item">
+          <label for="kyotaku">供託（リー棒）</label>
+          <input type="number" id="kyotaku" value="0" min="0" max="8">
+        </div>
+      </div>
+      <p id="bonus-note"></p>
+
+      <hr class="card-divider">
+
+      <!-- 点数入力 -->
+      <p class="section-title">現在の点数</p>
+      <table class="score-table">
+        <thead>
+          <tr>
+            <th>風牌</th>
+            <th>点数</th>
+            <th>暫定順位</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="wind-badge wind-e">東</span></td>
+            <td>
+              <div class="score-input-wrap">
+                <input type="number" id="score-e" value="250" step="1">
+                <span class="score-unit">×100点</span>
+              </div>
+            </td>
+            <td><span id="rank-e" class="rank-badge rank-1">1位</span></td>
+          </tr>
+          <tr>
+            <td><span class="wind-badge wind-s">南</span></td>
+            <td>
+              <div class="score-input-wrap">
+                <input type="number" id="score-s" value="250" step="1">
+                <span class="score-unit">×100点</span>
+              </div>
+            </td>
+            <td><span id="rank-s" class="rank-badge rank-2">2位</span></td>
+          </tr>
+          <tr>
+            <td><span class="wind-badge wind-w">西</span></td>
+            <td>
+              <div class="score-input-wrap">
+                <input type="number" id="score-w" value="250" step="1">
+                <span class="score-unit">×100点</span>
+              </div>
+            </td>
+            <td><span id="rank-w" class="rank-badge rank-3">3位</span></td>
+          </tr>
+          <tr>
+            <td><span class="wind-badge wind-n">北</span></td>
+            <td>
+              <div class="score-input-wrap">
+                <input type="number" id="score-n" value="250" step="1">
+                <span class="score-unit">×100点</span>
+              </div>
+            </td>
+            <td><span id="rank-n" class="rank-badge rank-4">4位</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p id="total-score" class="total-note"></p>
+
+    </div><!-- /input-card -->
+
+    <!-- 結果 -->
+    <div id="results"></div>
+
+  </div><!-- /container -->
+
+  <!-- JS（順番が重要）-->
+  <script src="js/scoreTable.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

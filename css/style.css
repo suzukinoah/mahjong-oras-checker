@@ -1,0 +1,248 @@
+/* style.css */
+
+/* ============================================================
+   リセット・ベース
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   レイアウト
+   ============================================================ */
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+/* ============================================================
+   ヘッダー
+   ============================================================ */
+.header { margin-bottom: 1.5rem; }
+.header h1 { font-size: 1.25rem; font-weight: 700; color: #111827; }
+.header p  { font-size: 0.75rem; color: #9ca3af; margin-top: 0.2rem; }
+
+/* ============================================================
+   入力エリア
+   ============================================================ */
+.input-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #6b7280;
+  margin-bottom: 0.75rem;
+}
+
+/* 本場・供託 */
+.bonus-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.bonus-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.bonus-item label { font-size: 0.75rem; color: #6b7280; white-space: nowrap; }
+.bonus-item input {
+  width: 52px;
+  text-align: center;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 0.85rem;
+}
+.bonus-item input:focus { outline: none; border-color: #60a5fa; }
+
+#bonus-note {
+  font-size: 0.7rem;
+  color: #9ca3af;
+  margin-top: 0.4rem;
+  min-height: 1em;
+}
+
+.card-divider {
+  border: none;
+  border-top: 1px solid #f3f4f6;
+  margin: 1rem 0;
+}
+
+/* 点数テーブル */
+.score-table { width: 100%; border-collapse: collapse; }
+.score-table th {
+  font-size: 0.7rem;
+  color: #9ca3af;
+  font-weight: 400;
+  padding: 4px 6px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+.score-table td {
+  padding: 5px 6px;
+  border-bottom: 1px solid #f3f4f6;
+  vertical-align: middle;
+}
+.score-table tr:last-child td { border-bottom: none; }
+
+.score-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.score-input-wrap input {
+  width: 72px;
+  text-align: right;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 0.875rem;
+}
+.score-input-wrap input:focus { outline: none; border-color: #60a5fa; }
+.score-unit { font-size: 0.7rem; color: #9ca3af; }
+
+.total-note { font-size: 0.7rem; color: #9ca3af; margin-top: 0.5rem; }
+.total-note.warn  { color: #d97706; }
+.total-note.error { color: #ef4444; }
+
+/* ============================================================
+   風牌バッジ
+   ============================================================ */
+.wind-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.wind-e { background: #fef9c3; color: #854d0e; }
+.wind-s { background: #dcfce7; color: #166534; }
+.wind-w { background: #dbeafe; color: #1e40af; }
+.wind-n { background: #fee2e2; color: #991b1b; }
+
+/* ============================================================
+   順位バッジ
+   ============================================================ */
+.rank-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid;
+}
+.rank-1 { background: #fef9c3; color: #854d0e; border-color: #fde68a; }
+.rank-2 { background: #dbeafe; color: #1e40af; border-color: #bfdbfe; }
+.rank-3 { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+.rank-4 { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+
+/* ============================================================
+   プレイヤーカード
+   ============================================================ */
+.player-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  margin-bottom: 0.75rem;
+}
+
+.player-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.875rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #f3f4f6;
+  flex-wrap: wrap;
+}
+.player-name  { font-size: 0.9rem; font-weight: 600; color: #111827; }
+.player-score { font-size: 0.8rem; color: #6b7280; }
+.final-pt     { margin-left: auto; font-size: 0.8rem; font-weight: 600; }
+.pt-pos { color: #2563eb; }
+.pt-neg { color: #dc2626; }
+
+.block-divider {
+  border: none;
+  border-top: 1px solid #f3f4f6;
+  margin: 0.75rem 0;
+}
+
+/* ============================================================
+   条件ブロック
+   ============================================================ */
+.cond-block { margin-bottom: 0.25rem; }
+
+.cond-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+.status-icon { font-weight: 700; font-size: 0.9rem; }
+.status-icon.ok   { color: #16a34a; }
+.status-icon.need { color: #d97706; }
+.status-icon.hard { color: #dc2626; }
+
+.cond-name { font-size: 0.8rem; font-weight: 500; color: #4b5563; }
+
+.badge {
+  font-size: 0.65rem;
+  font-weight: 500;
+  padding: 1px 7px;
+  border-radius: 4px;
+  border: 1px solid;
+}
+.badge-ok   { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+.badge-need { background: #fef9c3; color: #854d0e; border-color: #fde68a; }
+.badge-hard { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+
+/* 条件行 */
+.cond-row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 0 0.5rem;
+  font-size: 0.8rem;
+  padding: 3px 0;
+  border-bottom: 1px solid #f9fafb;
+}
+.cond-row:last-child { border-bottom: none; }
+.cond-key { font-size: 0.7rem; color: #9ca3af; padding-top: 2px; }
+.cond-val { line-height: 1.6; }
+
+.text-ok   { color: #16a34a; font-weight: 500; }
+.text-need { color: #d97706; font-weight: 500; }
+.text-hard { color: #dc2626; font-weight: 500; }
+
+/* ロン条件リスト */
+.ron-list   { display: flex; flex-direction: column; gap: 2px; }
+.ron-line   { line-height: 1.6; }
+.ron-name   { font-size: 0.7rem; color: #6b7280; margin-right: 3px; }
+.sub-diff   { font-size: 0.7rem; color: #9ca3af; margin-right: 3px; }
+
+/* ============================================================
+   レスポンシブ
+   ============================================================ */
+@media (max-width: 480px) {
+  .container { padding: 1rem 0.75rem 2rem; }
+  .cond-row  { grid-template-columns: 72px 1fr; }
+}

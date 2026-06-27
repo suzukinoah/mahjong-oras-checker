@@ -1,0 +1,100 @@
+/**
+ * scoreTable.js
+ * 雀魂点数テーブル（画像より）
+ * 子: { label, ron, tko, toya, tot }  tot = tko*2 + toya
+ * 親: { label, ron, each, tot }       tot = each*3
+ * 同じ点数の手役はラベルにまとめる / 満貫以上は符翻なし
+ */
+
+const KO_RON = [
+  { label: '30符1翻',                    pts: 1000  },
+  { label: '40符1翻',                    pts: 1300  },
+  { label: '25符2翻・50符1翻',           pts: 1600  },
+  { label: '30符2翻・60符1翻',           pts: 2000  },
+  { label: '70符1翻',                    pts: 2300  },
+  { label: '40符2翻・80符1翻',           pts: 2600  },
+  { label: '90符1翻',                    pts: 2900  },
+  { label: '25符3翻・50符2翻・100符1翻', pts: 3200  },
+  { label: '110符1翻',                   pts: 3600  },
+  { label: '30符3翻・60符2翻',           pts: 3900  },
+  { label: '70符2翻',                    pts: 4500  },
+  { label: '40符3翻・80符2翻',           pts: 5200  },
+  { label: '90符2翻',                    pts: 5800  },
+  { label: '25符4翻・50符3翻・100符2翻', pts: 6400  },
+  { label: '110符2翻',                   pts: 7100  },
+  { label: '満貫',                       pts: 8000  },
+  { label: '跳満',                       pts: 12000 },
+  { label: '倍満',                       pts: 16000 },
+  { label: '三倍満',                     pts: 24000 },
+  { label: '役満',                       pts: 32000 },
+];
+
+const KO_TSUMO = [
+  { label: '30符1翻',                    tko: 300,  toya: 500,   tot: 1100  },
+  { label: '40符1翻',                    tko: 400,  toya: 700,   tot: 1500  },
+  { label: '25符2翻・50符1翻',           tko: 400,  toya: 800,   tot: 1600  },
+  { label: '30符2翻・60符1翻',           tko: 500,  toya: 1000,  tot: 2000  },
+  { label: '70符1翻',                    tko: 600,  toya: 1200,  tot: 2400  },
+  { label: '40符2翻・80符1翻',           tko: 700,  toya: 1300,  tot: 2700  },
+  { label: '90符1翻',                    tko: 800,  toya: 1500,  tot: 3100  },
+  { label: '25符3翻・50符2翻・100符1翻', tko: 800,  toya: 1600,  tot: 3200  },
+  { label: '30符3翻・60符2翻',           tko: 1000, toya: 2000,  tot: 4000  },
+  { label: '70符2翻',                    tko: 1200, toya: 2300,  tot: 4700  },
+  { label: '40符3翻・80符2翻',           tko: 1300, toya: 2600,  tot: 5200  },
+  { label: '90符2翻',                    tko: 1500, toya: 2900,  tot: 5900  },
+  { label: '25符4翻・50符3翻・100符2翻', tko: 1600, toya: 3200,  tot: 6400  },
+  { label: '110符2翻',                   tko: 1800, toya: 3600,  tot: 7200  },
+  { label: '満貫',                       tko: 2000, toya: 4000,  tot: 8000  },
+  { label: '跳満',                       tko: 3000, toya: 6000,  tot: 12000 },
+  { label: '倍満',                       tko: 4000, toya: 8000,  tot: 16000 },
+  { label: '三倍満',                     tko: 6000, toya: 12000, tot: 24000 },
+  { label: '役満',                       tko: 8000, toya: 16000, tot: 32000 },
+];
+
+const OYA_RON = [
+  { label: '20符2翻',                    pts: 700   },
+  { label: '30符1翻',                    pts: 1500  },
+  { label: '40符1翻',                    pts: 2000  },
+  { label: '25符2翻・50符1翻',           pts: 2400  },
+  { label: '30符2翻・60符1翻',           pts: 2900  },
+  { label: '70符1翻',                    pts: 3400  },
+  { label: '40符2翻・80符1翻',           pts: 3900  },
+  { label: '90符1翻',                    pts: 4400  },
+  { label: '25符3翻・50符2翻・100符1翻', pts: 4800  },
+  { label: '110符1翻',                   pts: 5300  },
+  { label: '30符3翻・60符2翻',           pts: 5800  },
+  { label: '70符2翻',                    pts: 6800  },
+  { label: '40符3翻・80符2翻',           pts: 7700  },
+  { label: '90符2翻',                    pts: 8700  },
+  { label: '25符4翻・50符3翻・100符2翻', pts: 9600  },
+  { label: '110符2翻',                   pts: 10600 },
+  { label: '満貫',                       pts: 12000 },
+  { label: '跳満',                       pts: 18000 },
+  { label: '倍満',                       pts: 24000 },
+  { label: '三倍満',                     pts: 36000 },
+  { label: '役満',                       pts: 48000 },
+];
+
+const OYA_TSUMO = [
+  { label: '20符2翻',                    each: 350,  tot: 1050  },
+  { label: '30符1翻',                    each: 500,  tot: 1500  },
+  { label: '40符1翻',                    each: 700,  tot: 2100  },
+  { label: '25符2翻・50符1翻',           each: 800,  tot: 2400  },
+  { label: '30符2翻・60符1翻',           each: 1000, tot: 3000  },
+  { label: '70符1翻',                    each: 1200, tot: 3600  },
+  { label: '40符2翻・80符1翻',           each: 1300, tot: 3900  },
+  { label: '90符1翻',                    each: 1500, tot: 4500  },
+  { label: '25符3翻・50符2翻・100符1翻', each: 1600, tot: 4800  },
+  { label: '110符1翻',                   each: 1800, tot: 5400  },
+  { label: '30符3翻・60符2翻',           each: 2000, tot: 6000  },
+  { label: '70符2翻',                    each: 2300, tot: 6900  },
+  { label: '40符3翻・80符2翻',           each: 2600, tot: 7800  },
+  { label: '90符2翻',                    each: 2900, tot: 8700  },
+  { label: '25符4翻・50符3翻・100符2翻', each: 3200, tot: 9600  },
+  { label: '110符2翻',                   each: 3600, tot: 10800 },
+  { label: '満貫',                       each: 4000, tot: 12000 },
+  { label: '跳満',                       each: 6000, tot: 18000 },
+  { label: '倍満',                       each: 8000, tot: 24000 },
+  { label: '三倍満',                     each: 12000, tot: 36000 },
+  { label: '役満',                       each: 16000, tot: 48000 },
+];
